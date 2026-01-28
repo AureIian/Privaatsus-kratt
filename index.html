@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>PrivaatsusKratt – konto meeldetuletus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🛡️ PrivaatsusKratt (MVP)</h2>
+
+    <label>Teenuse nimi:</label><br>
+    <input type="text" id="service" placeholder="NäideTeenuseÄpp"><br><br>
+
+    <label>Konto loomise kuupäev:</label><br>
+    <input type="date" id="date"><br><br>
+
+    <label>
+        <input type="checkbox" id="ads">
+        Personaliseeritud reklaamid lubatud
+    </label><br><br>
+
+    <button onclick="checkPrivacy()">Kontrolli privaatsust</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function checkPrivacy() {
+    const service = document.getElementById("service").value;
+    const ads = document.getElementById("ads").checked;
+    const output = document.getElementById("output");
+
+    if (!service) {
+        output.innerHTML = "⚠️ Palun sisesta teenuse nimi.";
+        return;
+    }
+
+    let message = `📌 Teenus: ${service}<br>`;
+
+    if (ads) {
+        message += "⚠️ Soovitus: keela personaliseeritud reklaamid privaatsuse suurendamiseks.<br>";
+    } else {
+        message += "✅ Reklaamid on keelatud – hea privaatsusvalik!<br>";
+    }
+
+    message += "🔔 Meeldetuletus: vaata privaatsusseaded üle kohe pärast konto loomist.";
+
+    output.innerHTML = message;
+}
+</script>
+
+</body>
+</html>
